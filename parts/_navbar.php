@@ -59,7 +59,7 @@ $main_menus = [
             }
             $menu_str = <<<HTML
 <li class="nav-item {$active}">
-    <a class="nav-link text-sm font-semibold px-2.5 py-3 block text-primary transition-colors" href="{$main_menu['url']}">{$main_menu['text']}</a>
+    <a class="nav-link text-sm font-semibold px-2.5 py-3 block text-slate-800 transition-colors" href="{$main_menu['url']}">{$main_menu['text']}</a>
 </li>
 HTML;
             echo $menu_str;
@@ -70,7 +70,7 @@ HTML;
           if ($is_login) {
             ?>
               <li class="nav-item <?= $menu_member_active; ?>">
-                  <a class="nav-link text-sm font-semibold px-2.5 py-3 block text-primary transition-colors" href="index.php?p=member&sec=title_basket">
+                  <a class="nav-link text-sm font-semibold px-2.5 py-3 block text-slate-800 transition-colors" href="index.php?p=member&sec=title_basket">
                       <i class="fas fa-shopping-basket"></i>
                     <?php
                     $count_basket = count($_SESSION['m_mark_biblio']);
@@ -79,7 +79,7 @@ HTML;
                   </a>
               </li>
               <li class="nav-item dropdown <?= $menu_member_active; ?>">
-                  <a class="nav-link dropdown-toggle text-sm font-semibold px-2.5 py-3 block text-primary transition-colors" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+                  <a class="nav-link dropdown-toggle text-sm font-semibold px-2.5 py-3 block text-slate-800 transition-colors" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
                      aria-haspopup="true" aria-expanded="false">
                       <img class="w-6 h-6 rounded-full ml-2 mr-2"
                            src="<?php echo $member_image_path; ?>"
@@ -96,7 +96,7 @@ HTML;
               </li>
           <?php } else { ?>
               <li class="nav-item <?= $menu_member_active; ?>">
-                  <a class="nav-link text-sm font-semibold px-2.5 py-3 block text-primary transition-colors" href="index.php?p=member"><?= __('Member Area') ?></a>
+                  <a class="nav-link text-sm font-semibold px-2.5 py-3 block text-slate-800 transition-colors" href="index.php?p=member"><?= __('Member Area') ?></a>
               </li>
           <?php } ?>
             <li class="nav-item dropdown">

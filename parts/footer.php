@@ -8,7 +8,7 @@
 ?>
 
 
-<footer class="bg-sttbethel py-4 bg-grey-darkest text-grey-lighter">
+<footer class="bg-slate-900 py-4 text-white pt-24 pb-12">
     <div class="container">
         <div class="row py-4">
             <div class="col-md-3">
@@ -75,7 +75,7 @@
                             class="fab fa-github mr-2"></i><?= __('Want to Contribute?'); ?></a>
             </div>
         </div>
-        <hr>
+        <hr class="h-px my-2 bg-white border-0">
         <div class="flex font-thin text-sm">
             <p class="flex-1">&copy; <?php echo date('Y'); ?> &mdash; Senayan Developer Community</p>
             <div class="flex-1 text-right text-grey"><?= __('Powered by '); ?><code>SLiMS</code></div>
