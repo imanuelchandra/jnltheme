@@ -298,15 +298,18 @@ $main_menus = [
 <?php endif; ?>
 
 <?php if ($sysconf['template']['classic_map']) : ?>
-<section class="my-5 container">
-    <div class="row align-items-center">
+<section class="py-28 bg-blue-900 text-white relative overflow-hidden">
+    <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-white/5 pointer-events-none"></div>
+    <div class="container py-5">
+
+        <div class="row align-items-center">
         <div class="col-md-6">
             <iframe class="embed-responsive"
                     src="<?= $sysconf['template']['classic_map_link']; ?>"
                     height="420" frameborder="0" style="border:0" allowfullscreen></iframe>
         </div>
         <div class="col-md-6 pt-8 md:pt-0">
-            <h4><?= $sysconf['library_name']; ?></h4>
+            <h4 class="text-2xl font-bold"><?= $sysconf['library_name']; ?></h4>
             <p><?= $sysconf['template']['classic_map_desc']; ?></p>
             <p class="d-flex flex-row pt-2">
                 <a target="_blank" href="<?= $sysconf['template']['classic_fb_link'] ?>" class="btn btn-primary mr-2" name="button"><i class="fab fa-facebook-square text-white"></i></a>
@@ -316,6 +319,8 @@ $main_menus = [
             </p>
         </div>
     </div>
+    </div>
+   
 </section>
 <?php endif; ?>
 </div>

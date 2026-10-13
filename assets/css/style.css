@@ -1029,3 +1029,15 @@ pre.sf-dump, pre.sf-dump .sf-dump-default {
 .collapse {
     visibility: visible !important;
 }
+
+.logo-outline {
+    filter: drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 1.5px #fff) drop-shadow(0 -1.5px #fff);
+}
+
+.rounded-full {
+    border-radius: 3.40282e38px;
+    border-top-left-radius: 3.40282e+38px;
+    border-top-right-radius: 3.40282e+38px;
+    border-bottom-right-radius: 3.40282e+38px;
+    border-bottom-left-radius: 3.40282e+38px;
+}
