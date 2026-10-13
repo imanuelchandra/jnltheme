@@ -211,7 +211,7 @@ $main_menus = [
 </header>
 <section class="relative h-[600px] md:h-[700px] overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-blue-900/80 to-blue-900/80 z-10"></div>
-    <img src="<?php echo assets('images/perpus.jpg'); ?>" alt="Background Library" class="w-full h-full object-cover object-center">
+    <img src="<?php echo assets('images/perpus.jpg'); ?>" alt="Background Library" class="w-full h-full object-cover object-center" loading="lazy">
     <div class="absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-center text-white z-20 px-4">
         <h1 class="text-3xl md:text-5xl font-bold mb-4"><?php echo __('Welcome to Our Library'); ?></h1>
         <p class="text-lg md:text-xl mb-6"><?php echo __('Discover a world of knowledge and resources at your fingertips.'); ?></p>
