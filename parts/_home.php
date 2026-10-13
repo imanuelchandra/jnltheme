@@ -209,6 +209,22 @@ $main_menus = [
 
     </div>
 </header>
+<section class="relative h-[600px] md:h-[700px] overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-blue-900/80 to-blue-900/80 z-10"></div>
+    <img src="<?php echo assets('images/perpus.jpg'); ?>" alt="Background Library" class="w-full h-full object-cover object-center">
+    <div class="absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-center text-white z-20 px-4">
+        <h1 class="text-3xl md:text-5xl font-bold mb-4"><?php echo __('Welcome to Our Library'); ?></h1>
+        <p class="text-lg md:text-xl mb-6"><?php echo __('Discover a world of knowledge and resources at your fingertips.'); ?></p>
+        <a href="#section1" class="bg-primary text-white px-6 py-3 rounded-full text-lg font-semibold hover:bg-primary/90 transition-all shadow-lg">
+            <?php echo __('Explore Now'); ?>
+        </a>
+    </div>
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-0 z-10 translate-y-px">
+            <svg class="relative block w-full h-8 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-white"></path>
+            </svg>
+    </div>
+</section>
 <section id="section1 container-fluid">
   <?php
   // --------------------------------------------------------------------------
