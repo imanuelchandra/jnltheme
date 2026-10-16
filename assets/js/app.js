@@ -10,7 +10,7 @@
 'use strict';
 
 
-const { createApp, ref, onMounted, onUnmounted, computed, h  } = Vue;
+const { createApp, ref, onMounted, onUnmounted, computed, defineCustomElement , h  } = Vue;
 
 const scrolledHeader = ref(false);
 
@@ -122,129 +122,129 @@ appSearchWrapper.directive('click-outside', {
     },
 });
 
-appSearchWrapper.component('slims-subject', {
-    props: {
-        topic: {
-            type: String,
-            default: ''
-        }
-    },
-    render: function(createElement) {
-        return createElement('a', {
-            domProps: {
-                innerHTML: this.topic
-            },
-            attrs: {
-                href: `index.php?subject="${encodeURIComponent(this.topic).replace(/%20/g, "+")}"&search=search`,
-                class: 'btn btn-outline-secondary btn-rounded btn-sm mr-2 mb-2'
-            }
-        })
-    }
-});
+// appSearchWrapper.component('slims-subject', {
+//     props: {
+//         topic: {
+//             type: String,
+//             default: ''
+//         }
+//     },
+//     render: function(createElement) {
+//         return createElement('a', {
+//             domProps: {
+//                 innerHTML: this.topic
+//             },
+//             attrs: {
+//                 href: `index.php?subject="${encodeURIComponent(this.topic).replace(/%20/g, "+")}"&search=search`,
+//                 class: 'btn btn-outline-secondary btn-rounded btn-sm mr-2 mb-2'
+//             }
+//         })
+//     }
+// });
 
-appSearchWrapper.component('slims-member', {
-    props: {
-        image: {
-            type: String,
-            default: ''
-        },
-        memberName: {
-            type: String,
-            default: ''
-        },
-        memberType: {
-            type: String,
-            default: ''
-        },
-        totalLoan: {
-            type: String,
-            default: '0'
-        },
-        totalBiblio: {
-            type: String,
-            default: '0'
-        }
-    },
-    render: function (createElement) {
-        return createElement('div', {
-            attrs: {
-                class: 'w-full md:w-1/3 px-3 mb-2'
-            }
-        }, [
-            createElement('div', {
-                attrs: {
-                    class: 'card hover:shadow-md'
-                }
-            }, [
-                createElement('div', {
-                    attrs: {
-                        class: 'card-body'
-                    }
-                }, [
-                    createElement('div', {
-                        attrs: {
-                            class: 'card-image-rounded mx-auto'
-                        }
-                    }, [
-                        createElement('img', {
-                            attrs: {
-                                class: 'img-fluid h-auto',
-                                src: this.image,
-                                loading: 'lazy'
-                            }
-                        })
-                    ]),
-                    createElement('h5', {
-                        attrs: {
-                            class: 'card-title text-center mt-3'
-                        }
-                    }, [
-                        createElement('span', this.memberName),
-                        createElement('br'),
-                        createElement('small', {
-                            attrs: {
-                                class: 'text-grey-darker'
-                            },
-                            domProps: {
-                                innerHTML: this.memberType
-                            }
-                        })
-                    ]),
-                    createElement('p', {
-                        attrs: {
-                            class: 'card-text text-center'
-                        }
-                    }, [
-                        createElement('b', this.totalLoan),
-                        createElement('span', {
-                            attrs: {
-                                class: 'text-grey-darker ml-1'
-                            },
-                            domProps: {
-                                innerHTML: 'Loans'
-                            }
-                        }),
-                        createElement('span', {
-                            attrs: {
-                                class: 'inline-block h-4 mx-3 relative bg-grey align-middle',
-                                style: 'width: 1px'
-                            }
-                        }),
-                        createElement('b', this.totalBiblio),
-                        createElement('span', {
-                            attrs: {
-                                class: 'text-grey-darker ml-1'
-                            },
-                            domProps: {
-                                innerHTML: 'Title'
-                            }
-                        }),
-                    ])
-                ])
-            ])
-        ]);
-    }
-});
+// appSearchWrapper.component('slims-member', {
+//     props: {
+//         image: {
+//             type: String,
+//             default: ''
+//         },
+//         memberName: {
+//             type: String,
+//             default: ''
+//         },
+//         memberType: {
+//             type: String,
+//             default: ''
+//         },
+//         totalLoan: {
+//             type: String,
+//             default: '0'
+//         },
+//         totalBiblio: {
+//             type: String,
+//             default: '0'
+//         }
+//     },
+//     render: function (createElement) {
+//         return createElement('div', {
+//             attrs: {
+//                 class: 'w-full md:w-1/3 px-3 mb-2'
+//             }
+//         }, [
+//             createElement('div', {
+//                 attrs: {
+//                     class: 'card hover:shadow-md'
+//                 }
+//             }, [
+//                 createElement('div', {
+//                     attrs: {
+//                         class: 'card-body'
+//                     }
+//                 }, [
+//                     createElement('div', {
+//                         attrs: {
+//                             class: 'card-image-rounded mx-auto'
+//                         }
+//                     }, [
+//                         createElement('img', {
+//                             attrs: {
+//                                 class: 'img-fluid h-auto',
+//                                 src: this.image,
+//                                 loading: 'lazy'
+//                             }
+//                         })
+//                     ]),
+//                     createElement('h5', {
+//                         attrs: {
+//                             class: 'card-title text-center mt-3'
+//                         }
+//                     }, [
+//                         createElement('span', this.memberName),
+//                         createElement('br'),
+//                         createElement('small', {
+//                             attrs: {
+//                                 class: 'text-grey-darker'
+//                             },
+//                             domProps: {
+//                                 innerHTML: this.memberType
+//                             }
+//                         })
+//                     ]),
+//                     createElement('p', {
+//                         attrs: {
+//                             class: 'card-text text-center'
+//                         }
+//                     }, [
+//                         createElement('b', this.totalLoan),
+//                         createElement('span', {
+//                             attrs: {
+//                                 class: 'text-grey-darker ml-1'
+//                             },
+//                             domProps: {
+//                                 innerHTML: 'Loans'
+//                             }
+//                         }),
+//                         createElement('span', {
+//                             attrs: {
+//                                 class: 'inline-block h-4 mx-3 relative bg-grey align-middle',
+//                                 style: 'width: 1px'
+//                             }
+//                         }),
+//                         createElement('b', this.totalBiblio),
+//                         createElement('span', {
+//                             attrs: {
+//                                 class: 'text-grey-darker ml-1'
+//                             },
+//                             domProps: {
+//                                 innerHTML: 'Title'
+//                             }
+//                         }),
+//                     ])
+//                 ])
+//             ])
+//         ]);
+//     }
+// });
 
 
 appSearchWrapper.mount("#search-wraper");
@@ -276,66 +276,8 @@ slimsHeaderNav.mount('#header-nav');
 
 //if (document.getElementById('slims-home')) {
 
-const slimsHome = createApp({});
-
-slimsHome.component('slims-group-subject', {
-    props: {
-        url: {
-            type: String,
-            default: ''
-        }
-    },
-    data() {
-        return {
-            subjects: [],
-            loading: false
-        }
-    },
-    mounted() {
-        this.getData()
-    },
-    methods: {
-        getData() {
-            this.loading = true
-            fetch(this.url)
-                .then(res => res.json())
-                .then(res => {
-                    this.subjects = res
-                })
-                .finally(() => {
-                    this.loading = false
-                })
-        }
-    },
-    render: function (createElement) {
-        if (this.loading && this.subjects.length < 1) {
-            return h('div',{
-                    class: 'spinner-border text-primary'
-                }
-            , [
-                h('span', {
-                        class: 'sr-only',
-                        role: 'status',
-                        innerHTML: 'Loading...'
-                    }
-                )
-            ])
-        } else {
-            return h('div', {
-                    class: 'flex flex-wrap'
-                }
-            , this.subjects.map(function (topic) {
-                return h('slims-subject', {
-                        topic
-                    }
-                )
-            }))
-        }
-    }
-});
-
-slimsHome.component('slims-book', {
-    props: {
+const SlimsBook = {
+  props: {
         biblioId: {
             type: String,
             default: ''
@@ -383,10 +325,11 @@ slimsHome.component('slims-book', {
             ])
         ])
     }
-});
+};
 
-slimsHome.component('slims-group-member', {
-    props: {
+
+const SlimsGroupMember = {
+  props: {
         url: {
             type: String,
             default: ''
@@ -449,10 +392,78 @@ slimsHome.component('slims-group-member', {
             }))
         }
     }
+};
+
+const SlimsSubject = defineCustomElement({
+  props: {
+        topic: {
+            type: String,
+            default: ''
+        }
+  },
+  template: `<a class="btn btn-outline-secondary btn-rounded btn-sm mr-2 mb-2" href="index.php?subject=${encodeURIComponent(this.topic).replace(/%20/g, "+")}&search=search">{{ this.topic }}</a>`,
+  styles: [`@import '../slimsjnl/template/jnltheme/assets/css/bootstrap.min.css'; `]
 });
 
-    slimsHome.component('slims-collection', {
+
+const SlimsGroupSubject = {
     props: {
+        url: {
+            type: String,
+            default: ''
+        }
+    },
+   setup(props) {
+
+        const subjects= ref([]);
+        const loading= ref(false);
+
+        const getData = () => {
+             loading.value = true
+             fetch(props.url)
+                .then(res => res.json())
+                .then(res => {
+                    subjects.value = res
+                })
+                .finally(() => {
+                    loading.value = false
+                })  
+        };
+
+        onMounted(() => {
+            getData();   
+        });
+
+         return () => {
+             if (loading.value && subjects.value.length < 1) {
+                        return h('div',{
+                                class: 'spinner-border text-primary'
+                            }
+                        , [
+                            h('span', {
+                                    class: 'sr-only',
+                                    role: 'status',
+                                    innerHTML: 'Loading...'
+                                }
+                            )
+                        ])
+                } else {
+                        return h('div', {
+                                class: 'flex flex-wrap'
+                            }
+                        , subjects.value.map(function (topic) {
+                            return h('slims-subject', {
+                                    topic
+                                }
+                            )
+                        }))
+                }
+        };
+   }
+};
+
+const SlimsCollection = {
+  props: {
         url: {
             type: String,
             default: ''
@@ -507,7 +518,42 @@ slimsHome.component('slims-group-member', {
             }))
         }
     }
-});
+};
 
+const slimsHome = createApp({});
+
+// slimsHome.component('slims-subject', {
+//     props: {
+//         topic: {
+//             type: String,
+//             default: ''
+//         }
+//     },
+//     setup(props) {
+
+//          return () => {
+//              h('a', {
+//                 domProps: {
+//                     innerHTML: props.topic
+//                 },
+//                 attrs: {
+//                     href: `index.php?subject="${encodeURIComponent(props.topic).replace(/%20/g, "+")}"&search=search`,
+//                     class: 'btn btn-outline-secondary btn-rounded btn-sm mr-2 mb-2'
+//                 }
+//             })
+//         };
+//    }
+// });
+
+slimsHome.component('slims-group-subject', SlimsGroupSubject);
+customElements.define('slims-subject', SlimsSubject);
+
+
+slimsHome.component('slims-collection', SlimsCollection);
+slimsHome.component('slims-group-member', SlimsGroupMember);
+// slimsHome.component('slims-book', SlimsBook);
+
+slimsHome.config.compilerOptions.isCustomElement = (tag) =>
+        ["slims-subject"].includes(tag);
 slimsHome.mount('#slims-home');
 //}

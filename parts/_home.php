@@ -209,7 +209,7 @@ $main_menus = [
 
     </div>
 </header>
-<section class="relative h-[600px] md:h-[700px] overflow-hidden">
+<section class="relative h-[400px] md:h-[700px] overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-blue-900/80 to-blue-900/80 z-10"></div>
     <img src="<?php echo assets('images/perpus.jpg'); ?>" alt="Background Library" class="w-full h-full object-cover object-center" loading="lazy">
     <div class="absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-center text-white z-20 px-4">
