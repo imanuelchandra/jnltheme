@@ -628,7 +628,7 @@ const SlimsBook = defineCustomElement({
                    {{title}}
                 </div>
             </div></a></div>`,
-  styles: [`@import '../slimsjnl/template/jnltheme/assets/css/bootstrap.min.css'; @import '../slimsjnl/template/jnltheme/assets/css/tailwind.min.css';`]
+  styles: [`@import '../template/jnltheme/assets/css/bootstrap.min.css'; @import '../template/jnltheme/assets/css/tailwind.min.css'; @import '../template/jnltheme/assets/css/style.css';`]
 });
 
 const slimsHome = createApp({});
