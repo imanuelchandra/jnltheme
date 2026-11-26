@@ -10,7 +10,7 @@
 'use strict';
 
 
-const { createApp, ref, onMounted, onUnmounted, computed, defineCustomElement , h  } = Vue;
+const { createApp, ref, onMounted, onUnmounted, computed, defineCustomElement, defineProps, h  } = Vue;
 
 const scrolledHeader = ref(false);
 
@@ -276,56 +276,56 @@ slimsHeaderNav.mount('#header-nav');
 
 //if (document.getElementById('slims-home')) {
 
-const SlimsBook = {
-  props: {
-        biblioId: {
-            type: String,
-            default: ''
-        },
-        title: {
-            type: String,
-            default: ''
-        },
-        image: {
-            type: String,
-            default: ''
-        }
-    },
-    render: function (createElement) {
-        return h('div', {
-                class: 'w-48 pr-4 pb-4'
-            }
-        , [
-            h('a',  {
-                    href: `index.php?p=show_detail&id=${this.biblioId}`,
-                    class: 'card border-0 hover:shadow cursor-pointer text-decoration-none h-full'
-                },
-             [
-                h('div',  {
-                        class: 'card-body'
-                    }
-                 [
-                    h('div', {
-                            class: 'card-image fit-height'
-                        }
-                     [
-                        h('img',  {
-                                src: this.image,
-                                class: 'img-fluid',
-                                loading: 'lazy'
-                            }
-                        )
-                    ]),
-                    h('div',  {
-                            class: 'card-text mt-2 text-grey-darker',
-                            innerHTML: this.title
-                        }
-                    )
-                ])
-            ])
-        ])
-    }
-};
+// const SlimsBook = {
+//   props: {
+//         biblioId: {
+//             type: String,
+//             default: ''
+//         },
+//         title: {
+//             type: String,
+//             default: ''
+//         },
+//         image: {
+//             type: String,
+//             default: ''
+//         }
+//     },
+//     render: function (createElement) {
+//         return h('div', {
+//                 class: 'w-48 pr-4 pb-4'
+//             }
+//         , [
+//             h('a',  {
+//                     href: `index.php?p=show_detail&id=${this.biblioId}`,
+//                     class: 'card border-0 hover:shadow cursor-pointer text-decoration-none h-full'
+//                 },
+//              [
+//                 h('div',  {
+//                         class: 'card-body'
+//                     }
+//                  [
+//                     h('div', {
+//                             class: 'card-image fit-height'
+//                         }
+//                      [
+//                         h('img',  {
+//                                 src: this.image,
+//                                 class: 'img-fluid',
+//                                 loading: 'lazy'
+//                             }
+//                         )
+//                     ]),
+//                     h('div',  {
+//                             class: 'card-text mt-2 text-grey-darker',
+//                             innerHTML: this.title
+//                         }
+//                     )
+//                 ])
+//             ])
+//         ])
+//     }
+// };
 
 
 const SlimsGroupMember = {
@@ -462,6 +462,81 @@ const SlimsGroupSubject = {
    }
 };
 
+
+// Vue.component('slims-book', {
+//     props: {
+//         biblioId: {
+//             type: String,
+//             default: ''
+//         },
+//         title: {
+//             type: String,
+//             default: ''
+//         },
+//         image: {
+//             type: String,
+//             default: ''
+//         }
+//     },
+//     render: function (createElement) {
+//         return createElement('div', {
+//             attrs: {
+//                 class: 'w-48 pr-4 pb-4'
+//             }
+//         }, [
+//             createElement('a', {
+//                 attrs: {
+//                     href: `index.php?p=show_detail&id=${this.biblioId}`,
+//                     class: 'card border-0 hover:shadow cursor-pointer text-decoration-none h-full'
+//                 },
+//             }, [
+//                 createElement('div', {
+//                     attrs: {
+//                         class: 'card-body'
+//                     }
+//                 }, [
+//                     createElement('div', {
+//                         attrs: {
+//                             class: 'card-image fit-height'
+//                         }
+//                     }, [
+//                         createElement('img', {
+//                             attrs: {
+//                                 src: this.image,
+//                                 class: 'img-fluid',
+//                                 loading: 'lazy'
+//                             }
+//                         })
+//                     ]),
+//                     createElement('div', {
+//                         attrs: {
+//                             class: 'card-text mt-2 text-grey-darker'
+//                         },
+//                         domProps: {
+//                             innerHTML: this.title
+//                         }
+//                     })
+//                 ])
+//             ])
+//         ])
+//     }
+// });
+
+// const propsBook = defineProps({
+//   biblioId: {
+//     type: String,
+//     default: ''
+//   },
+//   title: {
+//     type: String,
+//     default: ''
+//   },
+//   image: {
+//     type: String,
+//     default: ''
+//   }
+// })
+
 const SlimsCollection = {
   props: {
         url: {
@@ -469,56 +544,92 @@ const SlimsCollection = {
             default: ''
         }
     },
-    data() {
-        return {
-            biblios: [],
-            loading: false
-        }
-    },
-    mounted() {
-        this.getData()
-    },
-    methods: {
-        getData() {
-            this.loading = true
-            fetch(this.url)
+    setup(props) {
+
+        const biblios= ref([]);
+        const loading= ref(false);
+
+        const getData = () => {
+            loading.value = true
+            fetch(props.url)
                 .then(res => res.json())
                 .then(res => {
-                    this.biblios = res
+                    
+                    biblios.value = res
+                    console.log("result", biblios.value);
                 })
                 .finally(() => {
-                    this.loading = false
+                    loading.value = false
                 })
-        }
-    },
-    render: function (createElement) {
-        if (this.loading && this.biblios.length < 1) {
-            return h('div',  {
-                    class: 'spinner-border text-primary'
+        };
+
+        const getVal = ({...obj},key) => {
+            return obj[key];
+        };
+
+        onMounted(() => {
+            getData();   
+        });
+
+         return () => {
+                if (loading.value && biblios.value.length < 1) {
+                    return h('div',  {
+                            class: 'spinner-border text-primary'
+                        }
+                    , [
+                        h('span',  {
+                                class: 'sr-only',
+                                role: 'status',
+                                innerHTML: 'Loading...'
+                            }
+                        )
+                    ])
+                } else {
+                    return h('div',  {
+                            class: 'flex flex-wrap mt-4 collection'
+                        }
+                    ,  biblios.value.map(function (item) {
+                                    return h('slims-book',{
+                                            biblioId: 'index.php?p=show_detail&id=' + getVal(item, 'biblio_id'),
+                                            image: getVal(item, 'image'),
+                                            title: getVal(item, 'title'),
+                                        }
+                                    )
+                        })
+                    )
                 }
-            , [
-                h('span',  {
-                        class: 'sr-only',
-                        role: 'status',
-                        innerHTML: 'Loading...'
-                    }
-                )
-            ])
-        } else {
-            return h('div',  {
-                    class: 'flex flex-wrap mt-4 collection'
-                }
-            , this.biblios.map(function (item) {
-                return h('slims-book',  {
-                        biblioId: item.biblio_id,
-                        image: item.image,
-                        title: item.title,
-                    }
-                )
-            }))
-        }
-    }
+        };
+   }
+
 };
+
+const SlimsBook = defineCustomElement({
+   props: {
+    biblioId: {
+        type: String,
+        default: ''
+    },
+    title: {
+        type: String,
+        default: ''
+    },
+    image: {
+        type: String,
+        default: ''
+    }
+   },
+  template: `<div class="w-48 pr-4 pb-4"><a class="card border-0 hover:shadow cursor-pointer text-decoration-none h-full" 
+             :href="biblioId">
+            <div class="card-body">
+                <div class="card-image fit-height">
+                    <img :src="image" class="img-fluid" loading="lazy">
+                </div>
+                <div class="card-text mt-2 text-grey-darker">
+                   {{title}}
+                </div>
+            </div></a></div>`,
+  styles: [`@import '../slimsjnl/template/jnltheme/assets/css/bootstrap.min.css'; @import '../slimsjnl/template/jnltheme/assets/css/tailwind.min.css';`]
+});
 
 const slimsHome = createApp({});
 
@@ -550,10 +661,12 @@ customElements.define('slims-subject', SlimsSubject);
 
 
 slimsHome.component('slims-collection', SlimsCollection);
+customElements.define('slims-book', SlimsBook);
+
 slimsHome.component('slims-group-member', SlimsGroupMember);
 // slimsHome.component('slims-book', SlimsBook);
 
 slimsHome.config.compilerOptions.isCustomElement = (tag) =>
-        ["slims-subject"].includes(tag);
+        ["slims-subject", "slims-book"].includes(tag);
 slimsHome.mount('#slims-home');
 //}

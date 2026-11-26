@@ -109,7 +109,7 @@ include LIB . "contents/chat.php"; ?>
 <!-- // load our vue app.js -->
 <!-- // load bootstrap javascript -->
 <script src="<?php echo assets('js/bootstrap.bundle.min.js'); ?>"></script>
-<script src="<?php echo assets(v('js/app.js')); ?>"></script>
+<script setup lang="ts" src="<?php echo assets(v('js/app.js')); ?>"></script>
 <script src="<?php echo assets(v('js/app_jquery.js')); ?>"></script>
 <?php include __DIR__ . "/../assets/js/vegas.js.php"; ?>
 <?php if ($sysconf['chat_system']['enabled'] && $sysconf['chat_system']['opac']) : ?>
