@@ -402,7 +402,7 @@ const SlimsSubject = defineCustomElement({
         }
   },
   template: `<a class="btn btn-outline-secondary btn-rounded btn-sm mr-2 mb-2" href="index.php?subject=${encodeURIComponent(this.topic).replace(/%20/g, "+")}&search=search">{{ this.topic }}</a>`,
-  styles: [`@import '../slimsjnl/template/jnltheme/assets/css/bootstrap.min.css'; `]
+  styles: [`@import '../template/jnltheme/assets/css/bootstrap.min.css'; `]
 });
 
 
